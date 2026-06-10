@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+
+    <header>
+        <nav>
+            <div class="logo">DevPortfolio</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <label for="theme-toggle" class="theme-label">Toggle Theme</label>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <p class="greeting">Hello, World! I am</p>
+                <h1 class="gradient-text">Priyanshu Kumar</h1>
+                <h2>Web Developer</h2>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <p>Hello! I'm Priyanshu Kumar, a passionate Web Developer with an interest and aim for creating intuitive, responsive, and accessible user interfaces. I am a CSE student from Indian Institute of Information Technology Senapati, Manipur. My journey in web development started with a curiosity about how things work on the internet, which quickly turned into a full-time passion.</p>
+                <p>I specialize in modern HTML and CSS, focusing on building clean, semantic structures and visually engaging designs. When I'm not coding, you can find me exploring new tech trends, refining my design skills, or just enjoying a good cup of tea.</p>
+            </div>
+        </section>
+
+        <section id="projects" class="projects-section">
+            <h2>My Projects</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>E-Commerce Store</h3>
+                    <p>A responsive online store layout built with semantic elements and CSS flexbox styling.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Weather Dashboard</h3>
+                    <p>A sleek interface design constructed for tracking real-time meteorological changes globally.</p>
+                </div>
+                <div class="project-card">
+                    <h3>Task Tracker</h3>
+                    <p>A productivity application dashboard featuring custom components and user action styling states.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2>Get in Touch</h2>
+            <form class="contact-form" action="#" method="POST" onsubmit="return false;">
+                <div class="input-group">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Your Email" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Alex Developer. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+            <a href="#top" class="back-to-top">Back to Top</a>
+        </div>
+    </footer>
+</body>
+</html>

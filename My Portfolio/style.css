@@ -1,0 +1,384 @@
+/* =========================================
+   1. Foundation & Global Styles
+   ========================================= */
+
+/* Basic CSS Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Root Custom Properties (Light Mode Default) */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --nav-bg: rgba(255, 255, 255, 0.95);
+    --primary-accent: #6a11cb;
+    --secondary-accent: #2575fc;
+    --card-bg: #f8f9fa;
+    --card-border: #e9ecef;
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Dark Mode Configuration using the :has() selector */
+html:has(#theme-toggle:checked) {
+    --bg-color: #121212;
+    --text-color: #f1f1f1;
+    --nav-bg: rgba(18, 18, 18, 0.95);
+    --primary-accent: #b16dff;
+    --secondary-accent: #6db1ff;
+    --card-bg: #1e1e1e;
+    --card-border: #333333;
+}
+
+/* Hide theme switcher checkbox visually */
+.theme-checkbox {
+    display: none;
+}
+
+/* Global Document Configuration */
+html {
+    scroll-behavior: smooth; /* Smooth scroll behavior globally */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   2. The Sticky Navbar
+   ========================================= */
+header {
+    position: sticky;
+    top: 0;
+    background-color: var(--nav-bg);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-accent);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Hover effect on navigation anchor points */
+.nav-links a:hover {
+    color: var(--primary-accent);
+}
+
+/* Theme Toggle Button Label Style */
+.theme-label {
+    cursor: pointer;
+    background: var(--primary-accent);
+    color: #ffffff;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+
+.theme-label:hover {
+    background: var(--secondary-accent);
+}
+
+/* =========================================
+   3. The Hero Section
+   ========================================= */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 70px); /* Center dynamically factoring navbar height */
+    text-align: center;
+    padding: 2rem;
+}
+
+.greeting {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Controlled Typography */
+.hero-section h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+/* Visually appealing text gradient */
+.gradient-text {
+    background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-section h2 {
+    font-size: 2rem;
+    font-weight: 300;
+    opacity: 0.8;
+}
+
+/* =========================================
+   4. The About Me Section
+   ========================================= */
+.about-section {
+    padding: 5rem 5%;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+/* Underline border accent for section header */
+.about-section h2::after {
+    content: '';
+    position: absolute;
+    width: 50%;
+    height: 3px;
+    bottom: -10px;
+    left: 25%;
+    background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+    border-radius: 2px;
+}
+
+.about-content p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+/* =========================================
+   5. The Projects Gallery
+   ========================================= */
+.projects-section {
+    padding: 5rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.projects-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+/* Three column desktop grid layout */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* Project Card Clean Borders, Radii, and Box Shadows */
+.project-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hover state lifting and scale up configuration */
+.project-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary-accent);
+}
+
+.project-card h3 {
+    margin-bottom: 1rem;
+    color: var(--primary-accent);
+    font-size: 1.4rem;
+}
+
+/* =========================================
+   6. The Contact Form
+   ========================================= */
+.contact-section {
+    padding: 5rem 5%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Custom Sleek Inputs with stripped browser borders and modified padding */
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Focus States highlights clearly when selected */
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: var(--primary-accent);
+    box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2);
+}
+
+.submit-btn {
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.submit-btn:hover {
+    opacity: 0.9;
+}
+
+/* =========================================
+   7. Footer
+   ========================================= */
+footer {
+    background-color: var(--nav-bg);
+    border-top: 1px solid var(--card-border);
+    padding: 3rem 5%;
+    text-align: center;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    align-items: center;
+}
+
+.social-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Footer Interaction Color Changes */
+.social-links a:hover {
+    color: var(--primary-accent);
+}
+
+/* Back to Top button layout settings */
+.back-to-top {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 8px 20px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.back-to-top:hover {
+    background-color: var(--primary-accent);
+    color: #ffffff;
+    border-color: var(--primary-accent);
+}
+
+/* =========================================
+   8. Responsive Design (Media Queries)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Reflow the navigation items smoothly on mobile devices */
+    .nav-links a {
+        display: none; 
+    }
+    
+    /* Keep only the interactive switcher visibility active on compact navigation headers */
+    .nav-links {
+        gap: 0;
+    }
+
+    /* Scale down hero graphic typography elements */
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-section h2 {
+        font-size: 1.5rem;
+    }
+
+    /* Transition layout grid from three columns to single column layout structure */
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .about-section h2, 
+    .projects-section h2, 
+    .contact-section h2 {
+        font-size: 2rem;
+    }
+}
